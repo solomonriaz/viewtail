@@ -1,0 +1,36 @@
+{
+  "orders": 200000,
+  "seconds_first_load": 1.2,
+  "batches": [
+    {
+      "changed": 1,
+      "ms_update": 0.093,
+      "ms_query_in_sqlite": 167.5
+    },
+    {
+      "changed": 10,
+      "ms_update": 0.504,
+      "ms_query_in_sqlite": 168.6
+    },
+    {
+      "changed": 100,
+      "ms_update": 4.24,
+      "ms_query_in_sqlite": 160.8
+    },
+    {
+      "changed": 1000,
+      "ms_update": 22.984,
+      "ms_query_in_sqlite": 166.0
+    },
+    {
+      "changed": 10000,
+      "ms_update": 170.322,
+      "ms_query_in_sqlite": 162.8
+    },
+    {
+      "changed": 100000,
+      "ms_update": 1015.857,
+      "ms_query_in_sqlite": 161.0
+    }
+  ]
+}
