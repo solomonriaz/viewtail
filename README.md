@@ -19,6 +19,11 @@ orders.put(id=1, customer=7, price=25)  # the order changed
 print(spent.rows())  # [{'city': 'Hangzhou', 'n': 1, 'total': 25, 'highest': 25}]
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="Updating beats running the query again until about 5% of orders change. Line chart: Milliseconds to get a correct result, with 200,000 orders. Both axes are logarithmic.">
+</picture>
+
 ## Inspired by Alibaba Cloud
 
 Alibaba's [Canal](https://github.com/alibaba/canal) reads the change log of a MySQL database, so that caches and search indexes can follow it. I liked the idea that a database already writes down everything you need to keep other things current. This project takes such a log and keeps whole query results current.
