@@ -107,3 +107,16 @@ def test_mistakes_in_a_query():
     ):
         with pytest.raises(ValueError):
             wrong()
+
+
+def test_a_query_that_comes_too_late_is_refused():
+    table = Table("id", "city")
+    cities = table.group("city", n="count")
+    view = cities.view()
+    table.put(id=1, city="Rome")
+    for late in (table.view, lambda: table.where(bool), cities.view, lambda: cities.join(Table("city"), "city")):  # fmt: skip
+        with pytest.raises(ValueError, match="before"):
+            late()
+    table.delete(1)
+    assert view.rows() == []
+    assert table.view().rows() == []  # empty again, so nothing would be missed
