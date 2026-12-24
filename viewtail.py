@@ -37,10 +37,17 @@ class Node:
         self.columns = tuple(columns)
         if len(set(self.columns)) != len(self.columns):
             raise ValueError(f"two columns have the same name in {self.columns}")
+        if any(node.started() for node in inputs):  # it would only see what changes from now on
+            raise ValueError("describe the query before the table gets its first rows")
+        self.inputs = inputs
         self.readers: list[tuple[Node, int]] = []
         self.number = next(_numbers)  # a step is always made after its inputs
         for port, node in enumerate(inputs):
             node.readers.append((self, port))
+
+    def started(self) -> bool:
+        """Are there rows already in a table that this is made from?"""
+        return any(node.started() for node in self.inputs)
 
     def step(self, port: int, changes: Changes) -> Changes:
         raise NotImplementedError
@@ -113,6 +120,9 @@ class Table(Node):
     def __init__(self, *columns: str) -> None:
         super().__init__(columns)
         self.rows: dict[Any, Row] = {}
+
+    def started(self) -> bool:
+        return bool(self.rows)
 
     def apply(self, log: Iterable[tuple[str, Any]]) -> None:
         """One batch of a change log: ("put", {...}) for new and changed rows, ("delete", key).

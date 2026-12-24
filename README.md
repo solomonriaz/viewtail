@@ -70,6 +70,7 @@ python benchmark.py
 ## Limitations
 
 - Everything is in memory, including a copy of both sides of every join.
+- A query has to be described before its tables get their first rows. Later, it is refused.
 - It reads a log that you hand to it. It does not connect to MySQL.
 - Joins match on one column, and there are no outer joins, no sorting and no limits.
 - Sums of floating point numbers can drift a little after many updates. Whole numbers do not.
